@@ -1,5 +1,4 @@
 import {AiFillStar} from "react-icons/ai";
-import {BsFillBagHeartFill} from "react-icons/bs";
 
 function Card({img, title, stars, reviews, newPrice, prevPrice}) {
 
@@ -20,7 +19,7 @@ function Card({img, title, stars, reviews, newPrice, prevPrice}) {
                 </div>
                 <section className="card-price">
                     <div className="price">
-                        {/*<del className="previous-price">{prevPrice}</del>*/}
+                        {<del className="previous-price">{prevPrice}</del>}
                         {newPrice}$
                     </div>
                 </section>
