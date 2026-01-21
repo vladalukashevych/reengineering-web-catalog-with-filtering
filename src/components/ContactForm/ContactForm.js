@@ -1,8 +1,8 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import axios from 'axios';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import ContactService from '../../services/ContactService';
 
 const ContactForm = () => {
   const { register, handleSubmit } = useForm();
@@ -10,23 +10,22 @@ const ContactForm = () => {
   const navigate = useNavigate();
 
   const onSubmit = async (data) => {
-    try {
-        if (!data.name || !data.email) {
-            setErrorMessage('Please fill in all required fields.');
-            return;
-        }
+      try {
+          if (!data.name || !data.email) {
+              setErrorMessage('Please fill in all required fields.');
+              return;
+          }
 
-        const response = await axios.post('http://localhost:5000/submitForm', data);
-        console.log('Form Data Submitted:', data);
-        console.log('Server Response:', response.data.message);
+          const result = await ContactService.submitForm(data);
+          console.log('Server Response:', result.message);
+              setErrorMessage('Form data submitted successfully!');
+          navigate('/');
 
-        setErrorMessage('Form data submitted successfully!');
-        navigate('/');
-    } catch (error) {
-        console.error('Error submitting form data:', error.message);
-        setErrorMessage('An error occurred. Please try again later.');
-    } 
-};
+      } catch (error) {
+          console.error(error.message);
+          setErrorMessage(error.message);
+      }
+  };
 
   return (
       <form className='contact-form' onSubmit={handleSubmit(onSubmit)}>
