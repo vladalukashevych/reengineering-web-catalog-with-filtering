@@ -1,11 +1,13 @@
-import "./style.css";
-import Navigation from "../components/Navigation/Navigation";
-import Products from "../components/Products/Products";
-import Recommended from "../components/Recommended/Recommended";
-import Sidebar from "../components/Sidebar/Sidebar";
-import Card from "../components/SmallComponents/Card";
-import Footer from "../components/Footer/Footer";
 import { useProductsCatalog } from "../hooks/useProductsCatalog";
+import Card from "../components/SmallComponents/Card";
+import { withDiscountBadge, withNewArrivalBadge } from "../decorators/ProductDecorators";
+import Sidebar from "../components/Sidebar/Sidebar";
+import Navigation from "../components/Navigation/Navigation";
+import Recommended from "../components/Recommended/Recommended";
+import Products from "../components/Products/Products";
+import Footer from "../components/Footer/Footer";
+
+const DecoratedCard = withNewArrivalBadge(withDiscountBadge(Card));
 
 function ProductsPage() {
     const {
@@ -17,7 +19,7 @@ function ProductsPage() {
     } = useProductsCatalog();
 
     const result = filteredProducts.map((product, index) => (
-        <Card
+        <DecoratedCard
             key={`${product.title}-${index}`}
             {...product}
         />
